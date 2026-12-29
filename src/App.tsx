@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import DecryptedText from './components/DecryptedText/DecryptedText';
+import { Icons8Icon } from './components/Icons8Icon';
 import { BUSINESS, EXPEDITIONS, FAQS, SITE_DIRECTORY, type Expedition } from './data/otherDivers';
 
 type TripFilter = 'all' | Expedition['type'];
@@ -10,6 +11,7 @@ export default function App() {
   const [filter, setFilter] = useState<TripFilter>('all');
   const [activeTripId, setActiveTripId] = useState<string>(EXPEDITIONS[0].id);
   const [guests, setGuests] = useState<number>(2);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     document.documentElement.classList.add('reveal-armed');
@@ -17,6 +19,8 @@ export default function App() {
 
     const revealInView = () => {
       const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
       nodes.forEach((node) => {
         if (node.getBoundingClientRect().top < vh * 0.96) {
           node.setAttribute('data-visible', 'true');
@@ -70,6 +74,11 @@ export default function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Slim edge-pushed header */}
       <header className="page-frame sticky top-0 z-40 bg-[var(--bg)]">
         <div className="flex h-20 items-center justify-between gap-6">
@@ -106,8 +115,9 @@ export default function App() {
 
           <div className="hidden md:block">
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary min-h-[44px] px-5">
+              <Icons8Icon name="boat" color="ffffff" size={18} />
               Book Boat
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <Icons8Icon name="arrowRight" color="ffffff" size={16} />
             </a>
           </div>
 
@@ -150,8 +160,8 @@ export default function App() {
               className="btn-primary mt-2 w-full"
               onClick={() => setMenuOpen(false)}
             >
+              <Icons8Icon name="whatsapp" color="ffffff" size={18} />
               WhatsApp {BUSINESS.whatsappDisplay}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </nav>
         )}
@@ -172,7 +182,7 @@ export default function App() {
           </div>
 
           {/* Monumental H1: Desktop inline photo glyph; Mobile word -> 3:2 frame -> word */}
-          <div className="my-6 md:my-14" data-reveal>
+          <div className="my-6 md:my-10" data-reveal>
             <h1
               className="display-face m-0 uppercase text-[var(--ink)]"
               style={{ fontSize: 'var(--step-monument)' }}
@@ -181,7 +191,7 @@ export default function App() {
                 <span>{BUSINESS.monumentLeft}</span>
                 <span
                   className="inline-block overflow-hidden bg-[var(--navy)] align-baseline"
-                  style={{ width: '1.75em', height: '0.68em' }}
+                  style={{ width: '2.35em', height: '0.72em' }}
                   aria-hidden="true"
                 >
                   <img
@@ -225,8 +235,9 @@ export default function App() {
             </div>
             <div className="flex flex-wrap gap-3 md:col-span-3 md:justify-end" data-reveal style={{ ['--delay' as string]: '160ms' }}>
               <a href="#expeditions" className="btn-primary w-full md:w-auto">
+                <Icons8Icon name="scuba" color="ffffff" size={18} />
                 Explore Expeditions
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Icons8Icon name="arrowRight" color="ffffff" size={16} />
               </a>
             </div>
           </div>
@@ -399,7 +410,7 @@ export default function App() {
             </div>
 
             {/* Right live showcase plate & instant boat booking estimator */}
-            <div className="bg-[var(--surface)] p-6 md:p-8 lg:sticky lg:top-24 lg:col-span-6" aria-live="polite">
+            <div className="bg-[var(--surface)] p-6 md:p-8 lg:sticky lg:top-28 lg:col-span-6" aria-live="polite">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--navy)]">
                 <img
                   src={activeTrip.image}
@@ -471,11 +482,11 @@ export default function App() {
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary w-full">
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                   Book on WhatsApp
                 </a>
                 <a href={mailtoHref} className="btn-navy w-full">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Icons8Icon name="mail" color="f7f9fb" size={18} />
                   Email Inquiry
                 </a>
               </div>
@@ -585,7 +596,7 @@ export default function App() {
             <div className="lg:col-span-3 lg:flex lg:justify-end">
               <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary w-full lg:w-auto">
                 Request Custom Quote
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Icons8Icon name="arrowRight" color="ffffff" size={16} />
               </a>
             </div>
           </div>
@@ -708,15 +719,16 @@ export default function App() {
             <p className="mt-6 mb-0">
               <a
                 href={mailtoHref}
-                className="display-face break-all text-3xl text-[#7cb8f0] hover:text-white md:text-5xl"
+                className="display-face break-all text-[clamp(1.35rem,5.4vw,3rem)] text-[#7cb8f0] hover:text-white"
               >
                 {BUSINESS.email}
               </a>
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary">
+                <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                 WhatsApp {BUSINESS.whatsappDisplay}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Icons8Icon name="arrowRight" color="ffffff" size={16} />
               </a>
               <a
                 href={`tel:${BUSINESS.phone}`}
@@ -729,12 +741,18 @@ export default function App() {
 
           <div className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 lg:col-span-4">
             <div>
-              <p className="m-0 font-medium text-[var(--navy-ink)]">Location</p>
+              <p className="m-0 flex items-center gap-2 font-medium text-[var(--navy-ink)]">
+                <Icons8Icon name="marker" color="7cb8f0" size={16} />
+                Location
+              </p>
               <p className="mt-2 mb-0 text-[var(--navy-muted)]">{BUSINESS.address}</p>
               <p className="mt-2 mb-0 text-[var(--navy-muted)]">{BUSINESS.landmark}</p>
             </div>
             <div>
-              <p className="m-0 font-medium text-[var(--navy-ink)]">Hours &amp; Social</p>
+              <p className="m-0 flex items-center gap-2 font-medium text-[var(--navy-ink)]">
+                <Icons8Icon name="clock" color="7cb8f0" size={16} />
+                Hours &amp; Social
+              </p>
               <p className="tabular-nums mt-2 mb-0 text-[var(--navy-muted)]">
                 Sat–Thu: {BUSINESS.hoursRegular}
               </p>
@@ -766,7 +784,12 @@ export default function App() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--navy-muted)]">
           <span>© 2026 Other Divers @ Dhiffushi · PADI 5-Star Dive Center</span>
-          <span>North Beach · Dhiffushi · Kaafu Atoll, Maldives</span>
+          <span>
+            North Beach · Dhiffushi · Kaafu Atoll ·{' '}
+            <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+              Icons by Icons8
+            </a>
+          </span>
         </div>
       </footer>
     </div>

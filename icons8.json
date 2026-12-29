@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "forma-bold",
+    "sizes": [18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "scuba": { "id": "HatqtjNnyi0X", "commonName": "scuba-tank" },
+      "boat": { "id": "9oKunbP841Gh", "commonName": "sail-boat" },
+      "clock": { "id": "XdZVXJkdvFcH", "commonName": "clock" },
+      "marker": { "id": "UWhAowPtfHVX", "commonName": "marker" },
+      "whatsapp": { "id": "nAWVyuNAXlYM", "commonName": "whatsapp" },
+      "mail": { "id": "zlRMqdmMvK3c", "commonName": "secured-letter" },
+      "arrowRight": { "id": "OPWIPDD2eFiB", "commonName": "right" }
+    }
+  },
+  "tokens": { "iconColor": "--ink", "accent": "--accent" }
+}
