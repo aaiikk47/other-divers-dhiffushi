@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f9fb;
+  --surface: #ebf0f5;
+  --ink: #061829;
+  --muted: #3d5266;
+  --accent: #0b5ea8;
+  --accent-ink: #ffffff;
+  --navy: #061829;
+  --navy-surface: #0e263d;
+  --navy-ink: #f7f9fb;
+  --navy-muted: #a6bed4;
+
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, sans-serif;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --step-monument: clamp(3.4rem, 10.2vw, 9.75rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-body);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.page-frame {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+.display-face {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0 1.65rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 180ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #084b87;
+  }
+}
+
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0 1.5rem;
+  background-color: var(--navy);
+  color: var(--navy-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 180ms ease;
+}
+
+.btn-navy:active {
+  transform: scale(0.97);
+}
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease;
+}
+
+.btn-chip:active {
+  transform: scale(0.97);
+}
+
+.btn-chip[data-active='true'] {
+  background-color: var(--navy);
+  color: var(--navy-ink);
+}
+
+/* Shutter image motion inside monument headline */
+@keyframes shutterFloat {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.shutter-drift {
+  animation: shutterFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Staggered scroll reveal */
+[data-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal-armed [data-reveal]:not([data-visible='true']) {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-arrow {
+  transform: rotate(180deg);
+}
+
+.faq-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shutter-drift {
+    animation: none;
+  }
+  [data-reveal] {
+    transition: opacity 180ms ease;
+    transform: none !important;
+  }
+}
